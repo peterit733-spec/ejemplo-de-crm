@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ficha de Cliente CRM — Distribuidora de Calzado</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F5F3EE;
+    --surface: #FFFFFF;
+    --surface2: #F0EDE6;
+    --border: #E2DDD5;
+    --text: #1A1714;
+    --text2: #6B6560;
+    --text3: #9E998F;
+    --accent: #2A5C8A;
+    --accent-light: #E8F0F8;
+    --gold: #B8860B;
+    --gold-light: #FBF4E0;
+    --green: #2D6A4F;
+    --green-light: #E8F5EE;
+    --red: #8B2020;
+    --red-light: #FBEAEA;
+    --amber: #92570A;
+    --amber-light: #FEF3E2;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 2rem 1rem;
+  }
+
+  .page { max-width: 860px; margin: 0 auto; }
+
+  /* Header */
+  .crm-header {
+    background: var(--text);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 1.5rem 2rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+  .crm-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: #aaa;
+    text-transform: uppercase;
+  }
+  .crm-title { font-size: 13px; font-weight: 500; color: #fff; }
+  .crm-header-right { margin-left: auto; text-align: right; }
+  .crm-badge-sys {
+    display: inline-block;
+    background: rgba(255,255,255,0.12);
+    color: #ddd;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* Cliente hero */
+  .cliente-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    padding: 1.75rem 2rem;
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .avatar {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 600;
+    flex-shrink: 0;
+  }
+  .cliente-name { font-size: 22px; font-weight: 600; margin-bottom: 4px; }
+  .cliente-sub { font-size: 13px; color: var(--text2); font-family: 'DM Mono', monospace; }
+  .cliente-right { margin-left: auto; text-align: right; }
+  .nivel-label { font-size: 11px; color: var(--text3); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.08em; }
+  .nivel-val {
+    font-size: 15px; font-weight: 600; color: var(--gold);
+    display: flex; align-items: center; gap: 5px; justify-content: flex-end;
+  }
+  .star { color: var(--gold); }
+
+  /* Tabs */
+  .tabs {
+    display: flex; gap: 6px; margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+  }
+  .tab {
+    padding: 8px 18px;
+    border-radius: 30px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 13px; font-weight: 400;
+    color: var(--text2);
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .tab:hover { border-color: var(--accent); color: var(--accent); }
+  .tab.active {
+    background: var(--text);
+    border-color: var(--text);
+    color: #fff;
+    font-weight: 500;
+  }
+
+  /* Sections */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem 2rem;
+    margin-bottom: 1rem;
+  }
+  .card-title {
+    font-size: 11px; font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--text3);
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* Tabla de datos */
+  .data-table { width: 100%; border-collapse: collapse; }
+  .data-table tr { border-bottom: 1px solid var(--border); }
+  .data-table tr:last-child { border-bottom: none; }
+  .data-table td { padding: 10px 0; font-size: 14px; vertical-align: middle; }
+  .data-table td:first-child { color: var(--text2); width: 45%; }
+  .data-table td:last-child { font-weight: 500; text-align: right; }
+
+  /* Badges */
+  .badge {
+    display: inline-block; padding: 3px 10px;
+    border-radius: 20px; font-size: 12px; font-weight: 500;
+  }
+  .badge-gold { background: var(--gold-light); color: var(--gold); }
+  .badge-green { background: var(--green-light); color: var(--green); }
+  .badge-blue { background: var(--accent-light); color: var(--accent); }
+  .badge-red { background: var(--red-light); color: var(--red); }
+  .badge-amber { background: var(--amber-light); color: var(--amber); }
+
+  /* Métricas */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-bottom: 1rem;
+  }
+  .metric-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1.1rem 1.25rem;
+  }
+  .metric-box-label { font-size: 12px; color: var(--text3); margin-bottom: 6px; }
+  .metric-box-val { font-size: 26px; font-weight: 600; line-height: 1; }
+  .metric-box-val.blue { color: var(--accent); }
+  .metric-box-val.gold { color: var(--gold); }
+  .metric-box-val.green { color: var(--green); }
+
+  /* Progress */
+  .progress-item { margin-bottom: 1.1rem; }
+  .progress-item:last-child { margin-bottom: 0; }
+  .progress-header { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
+  .progress-header span:first-child { color: var(--text2); }
+  .progress-header span:last-child { font-weight: 500; }
+  .progress-track { height: 6px; background: var(--surface2); border-radius: 3px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 3px; transition: width 0.6s ease; }
+
+  /* Timeline */
+  .timeline { padding-left: 20px; position: relative; }
+  .tl-item { position: relative; padding-bottom: 1.5rem; }
+  .tl-item:last-child { padding-bottom: 0; }
+  .tl-dot {
+    position: absolute; left: -26px; top: 5px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+  }
+  .tl-dot.gold { background: var(--gold); }
+  .tl-dot.green { background: var(--green); }
+  .tl-line {
+    position: absolute; left: -21px; top: 17px;
+    width: 2px; height: calc(100% - 10px);
+    background: var(--border);
+  }
+  .tl-item:last-child .tl-line { display: none; }
+  .tl-date { font-size: 11px; color: var(--text3); font-family: 'DM Mono', monospace; margin-bottom: 3px; }
+  .tl-title { font-size: 14px; font-weight: 500; }
+  .tl-detail { font-size: 13px; color: var(--text2); margin-top: 2px; }
+  .tl-amount { font-size: 15px; font-weight: 600; color: var(--accent); }
+
+  /* Tags */
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 0.5rem; }
+  .tag {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 12px;
+    color: var(--text2);
+  }
+
+  /* Nota */
+  .nota {
+    background: var(--surface2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 1rem 1.25rem;
+    font-size: 14px;
+    color: var(--text2);
+    line-height: 1.7;
+    font-style: italic;
+  }
+
+  /* Acciones */
+  .accion-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 0; border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .accion-row:last-child { border-bottom: none; }
+  .accion-label { color: var(--text2); }
+
+  .sugerencia-box {
+    background: linear-gradient(135deg, #EBF2F9 0%, #F5F3EE 100%);
+    border: 1px solid #C8DCF0;
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    display: flex; gap: 1rem; align-items: flex-start;
+  }
+  .sugerencia-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: var(--accent); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .sugerencia-title { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+  .sugerencia-text { font-size: 13px; color: var(--text2); line-height: 1.7; }
+
+  /* Dos columnas */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 580px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text3);
+    margin-top: 2rem;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* Animación entrada */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .section.active { animation: fadeUp 0.25s ease; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Header sistema -->
+  <div class="crm-header">
+    <div>
+      <div class="crm-logo">CRM System v2.4</div>
+      <div class="crm-title">Distribuidora de Calzado · Santa Ana, El Salvador</div>
+    </div>
+    <div class="crm-header-right">
+      <div class="crm-badge-sys">● Sistema activo</div>
+    </div>
+  </div>
+
+  <!-- Cliente hero -->
+  <div class="cliente-card">
+    <div class="avatar">MG</div>
+    <div>
+      <div class="cliente-name">María González</div>
+      <div class="cliente-sub">ID: CLT-00842 &nbsp;·&nbsp; Registrada: 12 Mar 2023</div>
+    </div>
+    <div class="cliente-right">
+      <div class="nivel-label">Nivel de fidelidad</div>
+      <div class="nivel-val">★ Cliente Oro</div>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <div class="tab active" onclick="showTab('datos', this)">Datos personales</div>
+    <div class="tab" onclick="showTab('historial', this)">Historial de compras</div>
+    <div class="tab" onclick="showTab('metricas', this)">Métricas</div>
+    <div class="tab" onclick="showTab('preferencias', this)">Preferencias</div>
+    <div class="tab" onclick="showTab('acciones', this)">Acciones CRM</div>
+  </div>
+
+  <!-- ===== DATOS PERSONALES ===== -->
+  <div id="datos" class="section active">
+    <div class="two-col">
+      <div class="card">
+        <div class="card-title">Información de contacto</div>
+        <table class="data-table">
+          <tr><td>Teléfono</td><td>7823-4561</td></tr>
+          <tr><td>Correo electrónico</td><td>maria.g@gmail.com</td></tr>
+          <tr><td>Zona / Ciudad</td><td>Santa Ana, El Salvador</td></tr>
+          <tr><td>WhatsApp</td><td><span class="badge badge-green">Activo</span></td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title">Datos demográficos</div>
+        <table class="data-table">
+          <tr><td>Edad</td><td>34 años</td></tr>
+          <tr><td>Género</td><td>Femenino</td></tr>
+          <tr><td>Talla habitual</td><td>37</td></tr>
+          <tr><td>Canal preferido</td><td>Tienda física</td></tr>
+          <tr><td>Cómo nos conoció</td><td>Referido por amiga</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== HISTORIAL ===== -->
+  <div id="historial" class="section">
+    <div class="card">
+      <div class="card-title">Línea de tiempo — desde primera compra hasta cliente frecuente</div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot green"></div>
+          <div class="tl-line"></div>
+          <div class="tl-date">12 MAR 2023 — PRIMERA COMPRA</div>
+          <div class="tl-title">Zapatos casuales Skechers <span class="tl-amount">$45.00</span></div>
+          <div class="tl-detail">Talla 37 · Color negro · Pagó en efectivo · Canal: tienda física</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-line"></div>
+          <div class="tl-date">28 MAY 2023</div>
+          <div class="tl-title">Sandalias de dama <span class="tl-amount">$22.00</span></div>
+          <div class="tl-detail">Referida al catálogo por vendedora · Usó cupón descuento 10%</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-line"></div>
+          <div class="tl-date">15 SEP 2023</div>
+          <div class="tl-title">Botas de cuero + tenis niño <span class="tl-amount">$78.00</span></div>
+          <div class="tl-detail">Primera compra para su hijo · Talla niño 28 · Compra múltiple</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot gold"></div>
+          <div class="tl-line"></div>
+          <div class="tl-date">02 ENE 2024 — ASCENSO A NIVEL ORO</div>
+          <div class="tl-title">Superó $200 acumulados en compras</div>
+          <div class="tl-detail">El CRM activó automáticamente los beneficios de cliente Oro</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot gold"></div>
+          <div class="tl-line"></div>
+          <div class="tl-date">20 MAR 2024 — ÚLTIMA COMPRA</div>
+          <div class="tl-title">Zapatos formales de dama <span class="tl-amount">$65.00</span></div>
+          <div class="tl-detail">Recomendación automática del CRM basada en historial · Compra de temporada</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MÉTRICAS ===== -->
+  <div id="metricas" class="section">
+    <div class="metrics-grid">
+      <div class="metric-box">
+        <div class="metric-box-label">Total de compras</div>
+        <div class="metric-box-val">5</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-box-label">Gasto total acumulado</div>
+        <div class="metric-box-val blue">$210</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-box-label">Ticket promedio</div>
+        <div class="metric-box-val">$42</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-box-label">Frecuencia de compra</div>
+        <div class="metric-box-val green" style="font-size:18px; padding-top:4px;">c/55 días</div>
+      </div>
+    </div>
+    <div class="two-col">
+      <div class="card">
+        <div class="card-title">Indicadores de lealtad</div>
+        <div class="progress-item">
+          <div class="progress-header"><span>Tasa de recompra</span><span>80%</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width:80%; background:var(--green);"></div></div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-header"><span>Nivel de fidelidad</span><span>70/100 pts</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width:70%; background:var(--gold);"></div></div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-header"><span>Respuesta a campañas</span><span>60%</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width:60%; background:var(--accent);"></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Alertas del sistema</div>
+        <table class="data-table">
+          <tr><td>Días sin comprar</td><td><span style="color:var(--amber); font-weight:600;">65 días</span></td></tr>
+          <tr><td>Riesgo de abandono</td><td><span class="badge badge-amber">Medio</span></td></tr>
+          <tr><td>Cumpleaños</td><td>15 Jun · 23 días</td></tr>
+          <tr><td>Estado general</td><td><span class="badge badge-green">Activa</span></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PREFERENCIAS ===== -->
+  <div id="preferencias" class="section">
+    <div class="two-col">
+      <div class="card">
+        <div class="card-title">Categorías favoritas</div>
+        <div class="tags">
+          <span class="tag">Zapatos casuales</span>
+          <span class="tag">Botas de cuero</span>
+          <span class="tag">Calzado infantil</span>
+          <span class="tag">Sandalias</span>
+          <span class="tag">Zapatos formales</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Preferencias de compra</div>
+        <table class="data-table">
+          <tr><td>Colores frecuentes</td><td>Negro, café, beige</td></tr>
+          <tr><td>Talla dama</td><td>37</td></tr>
+          <tr><td>Talla niño (hijo)</td><td>28</td></tr>
+          <tr><td>Rango de precio</td><td>$20 – $70</td></tr>
+          <tr><td>Forma de pago</td><td>Efectivo / tarjeta</td></tr>
+          <tr><td>Temporadas activas</td><td>Mar · Sep · Ene</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Nota del vendedor</div>
+      <div class="nota">"Cliente muy puntual. Compra para ella y su hijo. Le gustan las ofertas de temporada. Responde bien a mensajes de WhatsApp. No le gustan los zapatos con tacón muy alto."</div>
+    </div>
+  </div>
+
+  <!-- ===== ACCIONES CRM ===== -->
+  <div id="acciones" class="section">
+    <div class="card">
+      <div class="card-title">Acciones automáticas activas</div>
+      <div class="accion-row"><span class="accion-label">Recordatorio por inactividad (+60 días)</span><span class="badge badge-blue">Activo</span></div>
+      <div class="accion-row"><span class="accion-label">Cupón de cumpleaños (15 de junio)</span><span class="badge badge-amber">Programado</span></div>
+      <div class="accion-row"><span class="accion-label">Campaña temporada invierno</span><span class="badge badge-blue">Incluida</span></div>
+      <div class="accion-row"><span class="accion-label">Beneficios nivel Oro</span><span class="badge badge-gold">Activos</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Sugerencia del sistema</div>
+      <div class="sugerencia-box">
+        <div class="sugerencia-icon">💡</div>
+        <div>
+          <div class="sugerencia-title">Enviar oferta personalizada esta semana</div>
+          <div class="sugerencia-text">Han pasado 65 días desde la última compra de María. El CRM recomienda enviarle por WhatsApp una promoción de botas de cuero talla 37, ya que históricamente compra en esta temporada y ese producto figura entre sus favoritos. Probabilidad estimada de conversión: <strong>alta</strong>.</div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Próximas acciones programadas</div>
+      <table class="data-table">
+        <tr><td>15 Jun 2024</td><td>Envío automático de cupón de cumpleaños (15% descuento)</td></tr>
+        <tr><td>01 Jul 2024</td><td>Invitación a campaña de temporada escolar (calzado niño)</td></tr>
+        <tr><td>01 Sep 2024</td><td>Recordatorio de renovación de botas (temporada histórica)</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="footer">Caso práctico — CRM en Marketing · Distribuidora de Calzado Local</div>
+</div>
+
+<script>
+  function showTab(id, el) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    el.classList.add('active');
+  }
+</script>
+</body>
+</html>
